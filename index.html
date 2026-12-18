@@ -201,8 +201,8 @@
   .contact h2 { border: none; padding-bottom: 0; margin-bottom: 1rem; }
   .contact p { max-width: 560px; margin: 0 auto 1.8rem; }
   .contact p a { text-decoration: underline; }
-  .contact .playful { margin: 2.6rem auto 0; font-size: .92rem; color: var(--muted); max-width: 520px; }
-  .contact .playful a { color: var(--accent); text-decoration: underline; }
+  .playful { margin: 1.7rem auto 0; font-size: .9rem; color: var(--muted); max-width: 520px; }
+  .playful a { color: var(--accent); text-decoration: underline; }
   footer { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--lav-line); }
 
   /* reveal (only when JS is on) */
@@ -291,6 +291,7 @@
       <a href="mailto:hamsahani52@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.5 2v.4l7.5 5.1 7.5-5.1V7zm15 2.8-7.5 5.1-7.5-5.1V17h15z"/></svg>Email</a>
       <a href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
     </div>
+    <p class="playful">Not everything I build is analysis. If you want to play something I made, <a href="https://github.com/Hamsa-Elasaal/The-AGORA" target="_blank" rel="noopener">The AGORA</a> is a quiz game on Python and world capitals.</p>
   </div>
   <svg class="chevron" viewBox="0 0 44 14" fill="none" stroke="#15132E" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l19 8 19-8"/></svg>
 </header>
@@ -437,6 +438,22 @@
         <div class="thumb"><img src="images/proj-metro-sampling.jpg" alt="Extended metro line for Cairo University students, sampling banner" loading="lazy"></div>
         <div class="card-body"><span class="cat">research · sampling design · report</span><h3>Sampling Design for an Extended Metro Line</h3><p>A sampling design rather than an analysis: how to survey Cairo University students about the proposed metro extension, written up as a 5-page report. A systematic sample with f = 0.2 gives an interval of 5 and 41,571 students from a frame of about 207,855, self-weighted and started from one random number.</p><div class="chips"><span class="chip">Sampling Design</span><span class="chip">Systematic Sampling</span><span class="chip">Survey Design</span></div><a class="view" href="https://github.com/Hamsa-Elasaal/metro-sampling-design" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
       </article>
+      <article class="card" data-cat="research">
+        <div class="thumb"><img src="images/proj-car-price-regression.jpg" alt="Regression project: car prices" loading="lazy"></div>
+        <div class="card-body"><span class="cat">research · r · regression</span><h3>Regression Project: Car Prices</h3><p>Classical regression and model selection on 205 cars, starting from thirteen numerical predictors and ending at the log-log model that fits best. The full model explains about 84% of the variation in price, and the log transform lifts that to about 86% while the collinear predictors come out.</p><div class="chips"><span class="chip">R</span><span class="chip">Linear Regression</span><span class="chip">Model Selection</span></div><a class="view" href="https://github.com/Hamsa-Elasaal/car-price-regression" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      </article>
+      <article class="card" data-cat="research">
+        <div class="thumb"><img src="images/proj-car-price-econometrics.jpg" alt="Exploring price dynamics in the automobile market" loading="lazy"></div>
+        <div class="card-body"><span class="cat">research · r · econometrics</span><h3>Price Dynamics in the Automobile Market</h3><p>Econometric hypothesis testing on the same 205 cars: body type against drive wheel, a break at 150 cubic inches, and price against horsepower as simultaneous equations. The interaction turns out insignificant, and a sedan carries about $2,965 more than a hatchback with drive wheel held constant.</p><div class="chips"><span class="chip">R</span><span class="chip">Econometrics</span><span class="chip">Hypothesis Testing</span></div><a class="view" href="https://github.com/Hamsa-Elasaal/car-price-econometrics" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      </article>
+      <article class="card" data-cat="research">
+        <div class="thumb"><img src="images/proj-gki.jpg" alt="Global Knowledge Index 2023" loading="lazy"></div>
+        <div class="card-body"><span class="cat">research · report · slides</span><h3>Global Knowledge Index 2023</h3><p>A written report and slide deck on how 133 countries score across the seven knowledge pillars, with no code in the repo. Egypt scores 42.55 against a world average of 47.5, ranking 90th of 133 and up five places from 2022.</p><div class="chips"><span class="chip">Index Analysis</span><span class="chip">Country Ranking</span><span class="chip">Report</span></div><a class="view" href="https://github.com/Hamsa-Elasaal/global-knowledge-index-2023" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      </article>
+      <article class="card" data-cat="research">
+        <div class="thumb"><img src="images/proj-co2.jpg" alt="CO2 emissions trading market model" loading="lazy"></div>
+        <div class="card-body"><span class="cat">research · netlogo · agent-based model</span><h3>CO2 Emissions Trading: An Agent-Based Model</h3><p>A NetLogo model of a cap-and-trade carbon market, where firms of different sizes trade permits and the run either keeps going or stops. The cap multiplier is the switch: above 16 most firms stay inside their caps and trading stops almost at once, while at 16 or below the market keeps running.</p><div class="chips"><span class="chip">NetLogo</span><span class="chip">Agent-Based Model</span><span class="chip">Simulation</span></div><a class="view" href="https://github.com/Hamsa-Elasaal/co2-emissions-trading-abm" target="_blank" rel="noopener">View on GitHub &#8599;</a></div>
+      </article>
 
 
       <article class="card" data-cat="dashboard">
@@ -508,7 +525,6 @@
       <a class="btn btn-light" href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-dark" href="mailto:hamsahani52@gmail.com">Email me</a>
     </div>
-    <p class="playful">Not everything I build is analysis. If you want to play something I made, <a href="https://github.com/Hamsa-Elasaal/The-AGORA" target="_blank" rel="noopener">The AGORA</a> is a quiz game on Python and world capitals.</p>
   </div>
 </section>
 
