@@ -120,6 +120,11 @@
 
   /* ABOUT */
   .about-grid { display: grid; grid-template-columns: 340px 1fr; gap: 3rem; align-items: start; }
+  .nav-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--lav-line); border-radius: var(--radius); background: var(--white); cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; }
+  .nav-toggle span { display: block; width: 16px; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
   .photo { width: 100%; aspect-ratio: 1; border-radius: var(--radius); background: linear-gradient(135deg, var(--lav) 0%, #CFCFF3 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .photo .initials { font-family: 'Bitter', serif; font-size: 5rem; color: var(--accent); letter-spacing: .05em; }
@@ -193,7 +198,11 @@
   .js .reveal.visible { opacity: 1; transform: none; }
 
   @media (max-width: 860px) {
-    .nav-links { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid var(--lav-line); box-shadow: 0 14px 28px rgba(21,19,46,.10); padding: .4rem 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: .95rem 1.5rem; }
     .about-grid, .two { grid-template-columns: 1fr; gap: 2rem; }
     .photo { max-width: 280px; }
     .block { padding: 4rem 0; }
@@ -226,7 +235,8 @@
   <div class="nav-inner">
     <a href="#top" aria-label="Home"><svg class="logo"><use href="#mark"/></svg></a>
     <div class="nav-right">
-      <ul class="nav-links">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -264,8 +274,7 @@
     <div class="reveal"><span class="tag">about</span><h2>My story</h2></div>
     <div class="about-grid reveal">
       <div>
-        <!-- Put your photo next to this file as photo.jpg and it will show up automatically -->
-        <div class="photo"><img src="photo.jpg" alt="Hamsa Hani Elassal" onerror="this.remove()"><span class="initials" id="ini">HE</span></div>
+        <div class="photo"><span class="initials">HE</span></div>
         <ul class="facts">
           <li><span>Based in</span><span>Cairo, Egypt</span></li>
           <li><span>Degree</span><span>B.Sc. Statistics</span></li>
@@ -327,6 +336,51 @@
       <button class="filter" data-f="research">Research</button>
     </div>
     <div class="cards reveal" id="cards">
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-superstore-profit.jpg" alt="Superstore profitability dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>Superstore Profitability</h3><p>Four years of US retail orders, 5,009 of them. The report starts from profit rather than revenue: a 12.5% margin, and a handful of sub-categories that lose money while they sell.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Profit analysis</span></div><a class="view" href="https://hamsa-elasaal.github.io/superstore-nti-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-uber.jpg" alt="Uber bookings dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>Uber Bookings</h3><p>150,000 ride bookings in one year. 62% become rides, and the rest are cancelled, unmatched or never finished; the page shows what that costs.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">150,000 rows</span></div><a class="view" href="https://hamsa-elasaal.github.io/uber-bookings-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-tv-shows.jpg" alt="TV shows dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>TV Shows</h3><p>All 250 titles on the IMDb Top 250. Ratings, votes and decades, and what a ranking actually measures once the whole list sits between 8.5 and 9.5.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">IMDb</span></div><a class="view" href="https://hamsa-elasaal.github.io/tv-shows-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-advsales.jpg" alt="AdventureWorks sales dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>AdventureWorks Sales</h3><p>31,465 orders and 109.8M in sales. Where the money comes from, by year, product category and channel, on Microsoft's own sample database.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span></div><a class="view" href="https://hamsa-elasaal.github.io/advsales-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-titanic.jpg" alt="Titanic survivors dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>Titanic Survivors</h3><p>891 passengers, 342 of whom survived, 38.4%. The page asks whether class, sex, age or family size decided who did.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">891 rows</span></div><a class="view" href="https://hamsa-elasaal.github.io/titanic-survivors-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-northwind.png" alt="Northwind trades dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>Northwind Trades</h3><p>830 orders from Microsoft's fictional trading company. Revenue by product and customer, and how well the shipping held up: 93% of orders on time.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Shipping</span></div><a class="view" href="https://hamsa-elasaal.github.io/northwind-trades-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-techuse.jpg" alt="Screentime and stress dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · power bi</span><h3>Screentime and Stress</h3><p>5,000 respondents with screentime, sleep, stress and mood. Stress and screentime move together at r = 0.67, and the page splits that by age, gender and device hours.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Correlation</span></div><a class="view" href="https://hamsa-elasaal.github.io/tech-use-stress-wellness-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-superstore-customers.jpg" alt="Superstore customers dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · tableau</span><h3>Superstore Customers</h3><p>793 customers behind 5,009 orders. 98.5% of them come back, so the question moves from winning customers to what each one is worth.</p><div class="chips"><span class="chip">Tableau</span><span class="chip">Customer analysis</span><span class="chip">Retail</span></div><a class="view" href="https://hamsa-elasaal.github.io/superstore-tableau-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
+
+      <article class="card" data-cat="dashboard">
+        <div class="thumb"><img src="images/dash-coffee.jpg" alt="Coffee and sleep dashboard overview" loading="lazy"></div>
+        <div class="card-body"><span class="cat">dashboard · tableau</span><h3>Coffee and Sleep</h3><p>9,774 records on caffeine, sleep and heart rate. What the intake does to sleep quality, split by country, occupation and gender.</p><div class="chips"><span class="chip">Tableau</span><span class="chip">Wellness</span><span class="chip">9,774 rows</span></div><a class="view" href="https://hamsa-elasaal.github.io/coffee-sleep-wellness-dashboard/" target="_blank" rel="noopener">Open the dashboard ↗</a></div>
+      </article>
 
       <!-- To use a real screenshot, replace the <svg> inside .thumb with: <img src="images/your-file.png" alt="..."> -->
       <article class="card" data-cat="research">
@@ -420,6 +474,19 @@
     b.classList.add('active');
     cards.forEach(function (c) { c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f); });
   });
+
+  /* mobile nav */
+  var nt = document.getElementById('navToggle'), nl = document.getElementById('navLinks');
+  if (nt && nl) {
+    nt.addEventListener('click', function () {
+      var open = nt.getAttribute('aria-expanded') === 'true';
+      nt.setAttribute('aria-expanded', String(!open));
+      nl.classList.toggle('open', !open);
+    });
+    nl.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nl.classList.remove('open'); nt.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 
   /* typed tag */
   var words = ['Hello', 'Excel · SQL · Python · Power BI', 'open to opportunities'], wi = 0, ci = words[0].length, erasing = false, el = document.getElementById('typed');
