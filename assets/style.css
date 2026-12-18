@@ -91,6 +91,16 @@ html.lang-boot body{visibility:hidden}
 }
 .status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.18);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
+.topbar-social{display:inline-flex;align-items:center;gap:4px;direction:ltr;flex-shrink:0}
+.topbar-social-link{
+  width:28px;height:28px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  color:var(--violet);text-decoration:none;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.topbar-social-link svg{width:15px;height:15px;display:block;fill:currentColor}
+.topbar-social-link:hover{background:var(--lav);border-color:var(--violet);color:var(--violet-2)}
+.topbar-social-link:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .lang-btn{
   font-family:var(--mono);font-size:.7rem;font-weight:700;
   border:1px solid var(--line);background:var(--panel);color:var(--violet);
