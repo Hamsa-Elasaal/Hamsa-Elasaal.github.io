@@ -994,3 +994,42 @@ html[dir="rtl"] .hero-sub { line-height: 1.9; }
 @media (prefers-reduced-motion: reduce) {
   .build-layer { display: none; }
 }
+
+/* build crew: selection outlines, dragged chips, resize handles */
+.hb-outline {
+  position: absolute;
+  border: 1.5px dashed rgba(144, 0, 197, .55);
+  border-radius: 12px;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.hb-chip {
+  position: absolute;
+  border-radius: 6px;
+  background: linear-gradient(120deg, rgba(144, 0, 197, .22), rgba(180, 92, 214, .12));
+  border: 1px solid rgba(144, 0, 197, .35);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.hb-handle {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  background: #fff;
+  border: 1.5px solid var(--purple);
+  box-shadow: 0 2px 6px rgba(17, 7, 42, .18);
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* build crew: the dashed frame a pointer drags around a block */
+.hb-frame {
+  position: absolute;
+  border: 1.5px dashed rgba(144, 0, 197, .6);
+  border-radius: 10px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

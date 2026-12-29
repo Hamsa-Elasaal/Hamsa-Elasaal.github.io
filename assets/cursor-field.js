@@ -1,255 +1,208 @@
-/* Hamsa Elassal portfolio — the hero being built by cursors.
-   A few named pointers assemble the top of the page: one drags a panel in, one
-   types the headline word by word, one fills the panel and brings the rest in.
-   Then it holds, resets and builds again. Decorative only: the layer is
-   aria-hidden, takes no clicks, and never starts under reduced motion. It also
-   stops for good the moment anyone touches the page. */
+/* Hamsa Elassal portfolio — mouse.js style builder, slow and gradual.
+   The page is never blanked all at once. The pointers draw the top of the page
+   when it loads, and each section below is drawn when it comes into view: a
+   pointer goes to a corner, drags a dashed frame across the block, and when the
+   frame closes the content fades in inside it.
+   Decorative only: aria-hidden, no clicks, nothing runs under reduced motion or
+   without JavaScript, and the first tap or scroll stops it for good. */
 (function () {
   "use strict";
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hero = document.querySelector(".hero");
-  var title = hero && hero.querySelector(".hero-title");
-  if (!hero || !title || reduce) return;
-  if (!("animate" in Element.prototype)) return;
-
-  var eyebrow = hero.querySelector(".eyebrow");
-  var sub = hero.querySelector(".hero-sub");
-  var cta = hero.querySelector(".hero-cta");
-  var game = hero.querySelector(".hero-game");
-  var inner = hero.querySelector(".hero-inner");
+  if (reduce) return;
+  if (!("animate" in Element.prototype) || !("IntersectionObserver" in window)) return;
 
   var MOBILE = window.innerWidth <= 640;
-  var LABELS = { en: ["Hamsa", "visitor"], ar: ["همسة", "زائر"] };
+  var CURSORS = MOBILE ? 7 : 14;
+  var STEP = MOBILE ? 240 : 180;
 
-  /* ---------- the layer ---------- */
+  var T_TRAVEL = 700;
+  var T_FRAME_X = 620;
+  var T_FRAME_Y = 560;
+  var T_CORNER = 480;
+  var T_FADE = 300;
+
+  var SEL = [
+    ".site-header .brand", ".site-header .nav-link", ".site-header .lang-toggle", ".site-header .btn",
+    ".eyebrow", ".hero-title > span", ".hero-sub", ".hero-cta .btn", ".hero-game",
+    ".toolbox-banner", ".section-title",
+    ".service-card", ".process-step", ".stat-item", ".project-card", ".exp-card",
+    ".cert-featured", ".edu-card", ".faq-item", ".contact-form", ".contact-card",
+    ".site-footer .brand", ".site-footer h4", ".site-footer li a", ".footer-socials a"
+  ].join(",");
+
   var layer = document.createElement("div");
   layer.className = "build-layer";
   layer.setAttribute("aria-hidden", "true");
   document.body.appendChild(layer);
 
-  var panel = document.createElement("div");
-  panel.className = "hb-panel";
-  panel.innerHTML =
-    '<p class="hb-panel-title"><span></span></p>' +
-    '<div class="hb-bar"><i style="--w:62%"></i></div>' +
-    '<div class="hb-bar"><i style="--w:84%"></i></div>' +
-    '<div class="hb-bar"><i style="--w:41%"></i></div>';
-  panel.querySelector(".hb-panel-title span").textContent = "Dashboard";
-  if (!MOBILE) layer.appendChild(panel);
+  var stopped = false;
+  var queue = [];
+  var busy = 0;
+  var cursors = [];
+  var drawn = [];
 
-  function docRect(el) {
-    var r = el.getBoundingClientRect();
-    return { l: r.left + window.scrollX, t: r.top + window.scrollY, r: r.right + window.scrollX, b: r.bottom + window.scrollY, w: r.width, h: r.height };
-  }
-
-  /* ---------- cursors ---------- */
   var SVG = '<svg class="cf-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2.8l12.4 8.2-5.5.9 3.1 6.4-2.3 1.1-3.1-6.4-4.6 3.6z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var NAMES = {
+    en: ["Hamsa", "visitor", "agent 1", "agent 2", "agent 3", "agent 4", "agent 5", "agent 6", "agent 7", "agent 8", "agent 9", "agent 10", "agent 11", "agent 12"],
+    ar: ["همسة", "زائر", "وكيل ١", "وكيل ٢", "وكيل ٣", "وكيل ٤", "وكيل ٥", "وكيل ٦", "وكيل ٧", "وكيل ٨", "وكيل ٩", "وكيل ١٠", "وكيل ١١", "وكيل ١٢"]
+  };
+  var COLORS = ["#9000c5", "#9000c5", "#a52ad4", "#b45cd6"];
 
-  function makeCursor(nameIndex, color, opacity) {
+  function anim(node, frames, opts) {
+    return node.animate(frames, Object.assign({ fill: "both", easing: "cubic-bezier(.33,.06,.18,1)" }, opts || {})).finished.catch(function () {});
+  }
+  function pos(x, y) { return "translate3d(" + x + "px," + y + "px,0)"; }
+  function opacityOf(c) { return parseFloat(c.el.style.getPropertyValue("--cf-opacity")) || 0.6; }
+
+  function makeCursor(i) {
     var el = document.createElement("div");
     el.className = "cf-cursor";
-    el.style.width = el.style.height = (MOBILE ? 16 : 19) + "px";
-    el.style.color = color;
-    el.style.setProperty("--cf-opacity", opacity);
+    el.style.width = el.style.height = (MOBILE ? 15 : 17) + "px";
+    el.style.color = COLORS[i % COLORS.length];
+    el.style.setProperty("--cf-opacity", (0.48 + (i % 4) * 0.11).toFixed(2));
     el.innerHTML = SVG;
-    if (nameIndex !== null) {
+    if (i < (MOBILE ? 4 : 8)) {
       var tag = document.createElement("span");
       tag.className = "cf-label";
-      tag.setAttribute("data-tag", String(nameIndex));
+      tag.setAttribute("data-i", String(i));
       el.appendChild(tag);
     }
     layer.appendChild(el);
-    return el;
+    return { el: el, x: 0, y: 0, busy: false };
   }
-
-  var A = MOBILE ? null : makeCursor(0, "#9000c5", 0.9);   /* drags the panel */
-  var B = makeCursor(MOBILE ? 0 : 1, "#9000c5", 0.85);      /* types the headline */
-  var C = MOBILE ? makeCursor(1, "#b45cd6", 0.8) : makeCursor(null, "#b45cd6", 0.75); /* brings the rest in */
-
   function setTags() {
-    var words = LABELS[document.documentElement.lang === "ar" ? "ar" : "en"];
+    var names = NAMES[document.documentElement.lang === "ar" ? "ar" : "en"];
     layer.querySelectorAll(".cf-label").forEach(function (t) {
-      t.textContent = words[parseInt(t.getAttribute("data-tag"), 10)] || "";
+      t.textContent = names[parseInt(t.getAttribute("data-i"), 10)] || "";
+    });
+  }
+  function place(c, x, y) { c.x = x; c.y = y; c.el.style.transform = pos(x, y); }
+  function flyTo(c, x, y, dur) {
+    return anim(c.el, [{ transform: pos(c.x, c.y) }, { transform: pos(x, y) }], { duration: dur })
+      .then(function () { c.x = x; c.y = y; });
+  }
+
+  function wake() {
+    var now = performance.now();
+    cursors.forEach(function (c, i) {
+      c.readyAt = now + i * STEP;
+      setTimeout(function () {
+        if (stopped) return;
+        anim(c.el, [{ opacity: parseFloat(getComputedStyle(c.el).opacity) || 0 }, { opacity: opacityOf(c) }], { duration: 320 });
+      }, i * STEP);
+    });
+  }
+  function sleep() {
+    cursors.forEach(function (c) {
+      if (c.busy) return;
+      anim(c.el, [{ opacity: opacityOf(c) }, { opacity: 0 }], { duration: 600 });
     });
   }
 
-  /* ---------- the headline, split into words (text stays identical) ---------- */
-  var hosts = Array.prototype.slice.call(title.querySelectorAll("[data-ar]"));
-  var words = [];
-
-  function normalise() {
-    hosts.forEach(function (h) {
-      if (h.classList.contains("hb-split")) h.textContent = h.textContent;
+  function collect(scope) {
+    var list = [];
+    Array.prototype.forEach.call(scope.querySelectorAll(SEL), function (el) {
+      if (el.closest(".build-layer") || drawn.indexOf(el) !== -1) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      list.push({ el: el, l: r.left + window.scrollX, t: r.top + window.scrollY, w: r.width, h: r.height });
     });
+    return list;
   }
 
-  function split() {
-    normalise();
-    words = [];
-    hosts.forEach(function (h) {
-      /* the gradient phrase keeps its own box: splitting it would break the
-         background-clip:text gradient, so it arrives as one piece */
-      if (h.classList.contains("grad-text")) { words.push(h); return; }
-      h.classList.add("hb-split");
-      var parts = h.textContent.split(/(\s+)/);
-      var frag = document.createDocumentFragment();
-      parts.forEach(function (p) {
-        if (!p) return;
-        if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
-        var w = document.createElement("span");
-        w.className = "hb-word";
-        w.textContent = p;
-        frag.appendChild(w);
-        words.push(w);
+  function draw(c, task) {
+    var rtl = document.documentElement.dir === "rtl";
+    var startX = rtl ? task.l + task.w - 4 : task.l + 4;
+    var startY = task.t + 4;
+    var endX = rtl ? task.l + 4 : task.l + task.w - 4;
+    var endY = task.t + task.h - 4;
+
+    var frame = document.createElement("div");
+    frame.className = "hb-frame";
+    frame.style.left = task.l + "px";
+    frame.style.top = task.t + "px";
+    frame.style.width = task.w + "px";
+    frame.style.height = task.h + "px";
+    frame.style.transformOrigin = rtl ? "top right" : "top left";
+    layer.appendChild(frame);
+
+    return flyTo(c, startX, startY, T_TRAVEL)
+      .then(function () {
+        if (stopped) { frame.remove(); return; }
+        return anim(frame, [{ transform: "scaleX(0) scaleY(0)" }, { transform: "scaleX(1) scaleY(0)" }], { duration: T_FRAME_X, easing: "cubic-bezier(.42,0,.25,1)" })
+          .then(function () { return anim(frame, [{ transform: "scaleX(1) scaleY(0)" }, { transform: "scaleX(1) scaleY(1)" }], { duration: T_FRAME_Y, easing: "cubic-bezier(.42,0,.25,1)" }); })
+          .then(function () { return flyTo(c, endX, endY, T_CORNER); });
+      })
+      .then(function () {
+        if (stopped) { frame.remove(); return; }
+        task.el.style.visibility = "";
+        if (task.el.classList.contains("reveal")) {
+          task.el.style.transitionDelay = "0ms";
+          task.el.classList.add("visible");
+        } else {
+          anim(task.el, [{ opacity: 0 }, { opacity: 1 }], { duration: T_FADE, easing: "ease-out" });
+        }
+        anim(frame, [{ opacity: 1 }, { opacity: 0 }], { duration: 340 }).then(function () { frame.remove(); });
       });
-      h.textContent = "";
-      h.appendChild(frag);
-    });
   }
 
-  /* ---------- animation helpers ---------- */
-  var timers = [];
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-  function anim(el, frames, opts) {
-    if (!el) return null;
-    return el.animate(frames, Object.assign({ fill: "both" }, opts || {}));
-  }
-  function hide(el, dy) {
-    if (!el) return;
-    el.style.opacity = "0";
-    el.style.transform = "translateY(" + (dy || 10) + "px)";
-  }
-  function show(el, duration, delay) {
-    if (!el) return;
-    el.style.opacity = "";
-    el.style.transform = "";
-    anim(el, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
-      { duration: duration || 420, delay: delay || 0, easing: "cubic-bezier(.2,.7,.2,1)" });
-  }
-
-  var stopped = false;
-  var cycleTimer = null;
-
-  function place(x, y) {
-    return "translate3d(" + x + "px," + y + "px,0)";
-  }
-
-  function cancelAll() {
-    layer.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
-    [title, eyebrow, sub, cta, game].forEach(function (el) {
-      if (el && el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); });
-    });
-  }
-
-  function run() {
+  function pump() {
     if (stopped) return;
-    clearTimers();
-    cancelAll();
-    split();
-    setTags();
-
-    var tRect = docRect(title);
-    var pRect = docRect(inner);
-    var panelW = 210, panelH = 132;
-    var restX = Math.min(pRect.r + 28, window.innerWidth - panelW - 18);
-    var restY = Math.max(tRect.t + 8, 96);
-
-    /* reset */
-    words.forEach(function (w) { w.style.opacity = "0"; w.style.transform = "translateY(8px)"; });
-    hide(eyebrow, 8); hide(sub, 12); hide(cta, 14); hide(game, 14);
-    [A, B, C].forEach(function (c) { if (c) c.style.opacity = "0"; });
-
-    if (panel.parentNode) {
-      panel.style.opacity = "0";
-      panel.style.transform = place(-panelW - 60, restY + 40);
+    var now = performance.now();
+    var next = Infinity;
+    for (var i = 0; i < cursors.length; i++) {
+      var c = cursors[i];
+      if (c.busy) continue;
+      if (c.readyAt && c.readyAt > now) { next = Math.min(next, c.readyAt); continue; }
+      if (!queue.length) break;
+      c.busy = true;
+      busy++;
+      (function (cur, task) {
+        draw(cur, task).then(function () {
+          cur.busy = false;
+          busy--;
+          if (!stopped && queue.length === 0 && busy === 0) sleep();
+          else pump();
+        });
+      })(c, queue.shift());
     }
-
-    /* 1. the panel is dragged in */
-    var t0 = 350;
-    if (A && panel.parentNode) {
-      at(t0, function () {
-        A.style.opacity = "0.9";
-        anim(A, [{ transform: place(-panelW - 30, restY + 60) }, { transform: place(restX - 26, restY + 24) }],
-          { duration: 2100, easing: "cubic-bezier(.45,.05,.2,1)" });
-        panel.style.opacity = "1";
-        anim(panel, [{ transform: place(-panelW - 60, restY + 40) }, { transform: place(restX, restY) }],
-          { duration: 2100, easing: "cubic-bezier(.45,.05,.2,1)" });
-        anim(panel, [{ boxShadow: "0 18px 40px rgba(17,7,42,.12)" }, { boxShadow: "0 22px 46px rgba(144,0,197,.22)" }, { boxShadow: "0 18px 40px rgba(17,7,42,.12)" }],
-          { duration: 700, delay: 2100 });
-      });
-    }
-
-    /* 2. the headline is typed, word by word, the cursor following it */
-    var typeStart = panel.parentNode ? 2600 : 700;
-    var step = MOBILE ? 130 : 95;
-    at(typeStart, function () {
-      B.style.opacity = "0.85";
-      var first = words[0] ? docRect(words[0]) : tRect;
-      anim(B, [{ transform: place(first.l - 6, first.t - 6) }], { duration: 1 });
-      words.forEach(function (w, i) {
-        var r = docRect(w);
-        anim(w, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
-          { duration: 260, delay: i * step, easing: "cubic-bezier(.2,.7,.2,1)" });
-        anim(B, [{ transform: place(r.l + r.w - 4, r.t + r.h - 6) }],
-          { duration: 190, delay: i * step, easing: "cubic-bezier(.3,.1,.2,1)" });
-      });
-    });
-
-    var afterType = typeStart + words.length * step + 250;
-
-    /* 3. the panel fills in, and the rest of the hero arrives */
-    at(afterType, function () {
-      var bars = panel.querySelectorAll(".hb-bar i");
-      Array.prototype.forEach.call(bars, function (bar, i) {
-        var target = bar.style.getPropertyValue("--w") || "60%";
-        anim(bar, [{ width: "0%" }, { width: target }], { duration: 520, delay: i * 160, easing: "cubic-bezier(.2,.7,.2,1)" });
-      });
-      if (C) {
-        var pr = panel.parentNode ? docRect(panel) : docRect(sub);
-        C.style.opacity = "0.8";
-        anim(C, [{ transform: place(pr.l + 30, pr.b + 26) }, { transform: place(pr.l + pr.w * 0.6, pr.t + pr.h * 0.45) }],
-          { duration: 900, easing: "cubic-bezier(.4,.05,.2,1)" });
-      }
-      show(eyebrow, 380, 60);
-      show(sub, 460, 220);
-    });
-
-    /* 4. the buttons land last, so they are only ever briefly faint */
-    at(afterType + 620, function () {
-      show(cta, 420, 0);
-      show(game, 380, 120);
-    });
-
-    /* 5. hold, then build again */
-    var holdStart = afterType + 1400;
-    at(holdStart + 2600, function () { [A, B, C].forEach(function (c) { if (c) anim(c, [{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 500 }); }); });
-    at(holdStart + 4200, function () {
-      if (stopped) return;
-      words.forEach(function (w) { anim(w, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 }); });
-      [eyebrow, sub, cta, game].forEach(function (el) { if (el) anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }); });
-      if (panel.parentNode) anim(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
-      cycleTimer = setTimeout(run, 900);
-    });
+    if (next < Infinity && queue.length) setTimeout(pump, Math.max(20, next - now));
   }
 
-  /* ---------- once anyone touches the page, settle for good ---------- */
+  function wave(tasks) {
+    if (stopped || !tasks.length) return;
+    tasks.forEach(function (t) { t.el.style.visibility = "hidden"; drawn.push(t.el); });
+    queue = queue.concat(tasks);
+    wake();
+    pump();
+  }
+
+  function firstWave() {
+    var all = collect(document);
+    var limit = window.scrollY + window.innerHeight * 1.1;
+    wave(all.filter(function (b) { return b.t < limit; }));
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || stopped) return;
+      io.unobserve(e.target);
+      wave(collect(e.target));
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
+
   function finish() {
     if (stopped) return;
     stopped = true;
-    clearTimers();
-    if (cycleTimer) clearTimeout(cycleTimer);
-    split();
     layer.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
-    words.forEach(function (w) { w.style.opacity = ""; w.style.transform = ""; });
-    [eyebrow, sub, cta, game, panel].forEach(function (el) { if (el) { el.style.opacity = ""; el.style.transform = ""; } });
-    [A, B, C].forEach(function (c) { if (c) c.style.opacity = "0"; });
+    layer.remove();
+    drawn.forEach(function (el) {
+      el.style.visibility = "";
+      if (el.classList.contains("reveal")) el.classList.add("visible");
+    });
   }
-
   function onTouch(ev) {
-    /* switching language is not "using the page": let the build run again in
-       the new language instead of switching the animation off for good */
     if (ev.target && ev.target.closest && ev.target.closest("#langToggle")) return;
     finish();
   }
@@ -262,8 +215,34 @@
   new MutationObserver(function () {
     setTags();
     clearTimeout(langTimer);
-    langTimer = setTimeout(function () { if (!stopped) { clearTimers(); run(); } else { split(); } }, 220);
+    langTimer = setTimeout(function () {
+      if (stopped) return;
+      layer.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+      layer.innerHTML = "";
+      queue = [];
+      busy = 0;
+      cursors = [];
+      drawn = [];
+      boot();
+    }, 240);
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  run();
+  function boot() {
+    for (var i = 0; i < CURSORS; i++) cursors.push(makeCursor(i));
+    setTags();
+    firstWave();
+    ["about", "services", "projects", "experience", "education", "faq", "contact"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  setInterval(function () {
+    if (stopped) return;
+    if (queue.length || busy) { window.__stall = 0; return; }
+    window.__stall = (window.__stall || 0) + 1;
+    if (window.__stall > 6) finish();
+  }, 2000);
+
+  try { boot(); } catch (err) { finish(); }
 })();
