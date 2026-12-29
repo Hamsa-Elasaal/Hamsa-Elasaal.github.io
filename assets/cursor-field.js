@@ -297,7 +297,7 @@
 
   setInterval(function () {
     if (stopped) return;
-    if (queue.length || busy) { window.__stall = 0; return; }
+    if (queue.length || busy || tourRunning) { window.__stall = 0; return; }
     window.__stall = (window.__stall || 0) + 1;
     if (window.__stall > 6) finish();
   }, 2000);
