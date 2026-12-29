@@ -147,6 +147,53 @@
       });
   }
 
+  /* ---------- the gentle tour: scroll slowly while the page builds ---------- */
+  var tourRaf = null, tourLast = 0, tourRunning = false, tourDone = false, tourUserStopped = false;
+  var TOUR_SPEED = 150;             /* px per second */
+
+  function tourStart() {
+    if (tourRunning || tourDone || stopped) return;
+    try {
+      if (sessionStorage.getItem("hamsa_tour") === "1") return;
+      sessionStorage.setItem("hamsa_tour", "1");
+    } catch (e) {}
+    tourRunning = true;
+    tourLast = 0;
+    document.documentElement.style.scrollBehavior = "auto";
+    tourRaf = requestAnimationFrame(tourStep);
+  }
+
+  function tourStep(ts) {
+    if (!tourRunning || stopped) return;
+    if (document.hidden) { tourRaf = null; return; }
+    if (!tourLast) tourLast = ts;
+    var dt = Math.min(64, ts - tourLast);
+    tourLast = ts;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY + (TOUR_SPEED * dt) / 1000;
+    if (y >= max - 1) {
+      window.scrollTo(0, max);
+      tourStop(true);
+      return;
+    }
+    window.scrollTo(0, y);
+    tourRaf = requestAnimationFrame(tourStep);
+  }
+
+  function tourStop(finished) {
+    tourRunning = false;
+    if (finished) tourDone = true;
+    if (tourRaf) cancelAnimationFrame(tourRaf);
+    tourRaf = null;
+    document.documentElement.style.scrollBehavior = "";
+  }
+
+  function tourHalt() {
+    tourUserStopped = true;
+    tourDone = true;
+    tourStop(true);
+  }
+
   function pump() {
     if (stopped) return;
     var now = performance.now();
@@ -162,8 +209,10 @@
         draw(cur, task).then(function () {
           cur.busy = false;
           busy--;
-          if (!stopped && queue.length === 0 && busy === 0) sleep();
-          else pump();
+          if (!stopped && queue.length === 0 && busy === 0) {
+            sleep();
+            setTimeout(function () { if (!stopped && !tourUserStopped) tourStart(); }, 700);
+          } else pump();
         });
       })(c, queue.shift());
     }
@@ -195,6 +244,7 @@
   function finish() {
     if (stopped) return;
     stopped = true;
+    tourStop(true);
     layer.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
     layer.remove();
     drawn.forEach(function (el) {
@@ -204,12 +254,20 @@
   }
   function onTouch(ev) {
     if (ev.target && ev.target.closest && ev.target.closest("#langToggle")) return;
+    tourHalt();
     finish();
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
     window.addEventListener(ev, onTouch, { passive: true });
   });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) finish(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (tourRaf) { cancelAnimationFrame(tourRaf); tourRaf = null; }
+    } else if (tourRunning && !stopped) {
+      tourLast = 0;
+      tourRaf = requestAnimationFrame(tourStep);
+    }
+  });
 
   var langTimer = null;
   new MutationObserver(function () {
