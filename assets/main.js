@@ -62,6 +62,32 @@
     });
   }
 
+  /* ---------- In-page navigation (Home, brand link, section links) ---------- */
+  /* The header is fixed, so it can never be the scroll target: Home scrolls the
+     document itself back to the top. Handling the click here also means a second
+     click on the same hash still scrolls, which native anchor jumps ignore. */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrollBehavior = reduceMotion ? "auto" : "smooth";
+
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+    var id = hash.slice(1);
+    var target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: scrollBehavior });
+    } else {
+      /* scrollIntoView respects the scroll-padding-top set on html, so section
+         titles stay clear of the fixed header. */
+      target.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+    }
+    try { history.replaceState(null, "", hash); } catch (err) {}
+  });
+
   /* ---------- Active nav link on scroll ---------- */
   var sections = ["top", "about", "services", "projects", "experience", "faq", "contact"]
     .map(function (id) { return document.getElementById(id); })
