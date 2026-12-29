@@ -1,143 +1,901 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="lang-boot">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>(function(){try{var l=localStorage.getItem("hamsa_lang");if(l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}setTimeout(function(){document.documentElement.classList.remove("lang-boot");},1500);})();</script>
 <title>Hamsa Hani Elassal — Data Analyst | Portfolio</title>
-<meta name="description" content="Hamsa Hani Elassal (Hamsa Elassal) is a Cairo-based data analyst and Statistics graduate from Cairo University. Excel, SQL, Python and Power BI dashboards, projects and certifications." />
-<link rel="canonical" href="https://hamsa-elasaal.github.io/" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Hamsa Hani Elassal | Data Analyst in Cairo, Egypt" />
-<meta property="og:description" content="Hamsa Hani Elassal (Hamsa Elassal) is a Cairo-based data analyst and Statistics graduate from Cairo University. Excel, SQL, Python and Power BI dashboards, projects and certifications." />
-<meta property="og:url" content="https://hamsa-elasaal.github.io/" />
-<meta property="og:site_name" content="Hamsa Hani Elassal" />
-<meta property="og:image" content="https://hamsa-elasaal.github.io/images/og-preview.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Hamsa Hani Elassal, data analyst and statistics graduate in Cairo" />
-<meta property="og:locale" content="en_GB" />
-<meta property="og:locale:alternate" content="ar_EG" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Hamsa Hani Elassal | Data Analyst in Cairo, Egypt" />
-<meta name="twitter:description" content="Hamsa Hani Elassal (Hamsa Elassal) is a Cairo-based data analyst and Statistics graduate from Cairo University. Excel, SQL, Python and Power BI dashboards, projects and certifications." />
-<meta name="twitter:image" content="https://hamsa-elasaal.github.io/images/og-preview.png" />
-<meta name="twitter:image:alt" content="Hamsa Hani Elassal, data analyst and statistics graduate in Cairo" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hamsa Hani Elassal", "alternateName": ["Hamsa Elassal", "Hamsa El Assal", "Hamsa Elasaal"], "jobTitle": "Data Analyst", "url": "https://hamsa-elasaal.github.io/", "description": "Hamsa Hani Elassal (Hamsa Elassal) is a Cairo-based data analyst and Statistics graduate from Cairo University. Excel, SQL, Python and Power BI dashboards, projects and certifications.", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Cairo University"}, "knowsAbout": ["Data Analysis", "Business Intelligence", "Excel", "SQL", "Python", "Power BI", "Statistics"], "sameAs": ["https://github.com/Hamsa-Elasaal", "https://www.linkedin.com/in/hamsa-h-el-assal-881882213"], "image": "https://hamsa-elasaal.github.io/images/og-preview.png"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Hamsa Hani Elassal", "url": "https://hamsa-elasaal.github.io/", "inLanguage": ["en", "ar"]}</script>
-<noscript><style>html.lang-boot body{visibility:visible}</style></noscript>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%235b4bc4'/%3E%3Ctext x='24' y='31' font-family='monospace' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EHE%3C/text%3E%3C/svg%3E" />
+<meta name="description" content="Hamsa Hani Elassal is a Cairo-based data analyst and Statistics graduate from Cairo University. Excel, SQL, Python and Power BI dashboards, projects and certifications." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%239000c5'/%3E%3Ctext x='24' y='31' font-family='sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EHE%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
-<body data-page="home">
+<body>
 
-<!-- ===== Header: brand + language switch + tabs ===== -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="header-bar">
+    <a class="brand" href="#top" aria-label="Hamsa Elassal home">
       <span class="brand-mark">HE</span>
-      <span class="brand-text"><b>Hamsa Elassal</b><small>data-workspace · ~/portfolio</small></span>
+      <span class="brand-name" data-ar="همسة العسال">Hamsa Elassal</span>
     </a>
-    <div class="topbar-right">
-      <span class="status"><i></i><span id="statusText" data-en="Open to work">أبحث عن فرصة عمل</span></span>
-      <div class="topbar-social">
-        <a class="topbar-social-link" href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297a12 12 0 0 0-3.79 23.39c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.333-5.466-5.931 0-1.311.469-2.381 1.237-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.805 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297"/></svg>
-        </a>
-        <a class="topbar-social-link" href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.327-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.6 0 4.264 2.368 4.264 5.45v6.291zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 20.452h3.553V9H3.56v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.728v20.544C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.272V1.728C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-      </div>
-      <button class="lang-btn" id="langBtn" type="button">EN</button>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#top" data-ar="الرئيسية">Home</a>
+      <a class="nav-link" href="#about" data-ar="نبذة عني">About</a>
+      <a class="nav-link" href="#services" data-ar="خدماتي">Services</a>
+      <a class="nav-link" href="#projects" data-ar="أعمالي">Portfolio</a>
+      <a class="nav-link" href="#experience" data-ar="خبراتي">Experience</a>
+      <a class="nav-link" href="#faq" data-ar="أسئلة شائعة">FAQ</a>
+      <a class="nav-link" href="#contact" data-ar="تواصل معي">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Arabic">
+        <span class="lang-opt" data-lang="en">EN</span>
+        <span class="lang-opt" data-lang="ar">ع</span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="#contact">
+        <span data-ar="وظّفني">Hire Me</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-  <nav class="tabs" aria-label="Pages">
-    <a class="tab active" href="index.html"><span class="n">01</span>home</a>
-    <a class="tab" href="about.html"><span class="n">02</span>about</a>
-    <a class="tab" href="projects.html"><span class="n">03</span>projects</a>
-    <a class="tab" href="skills.html"><span class="n">04</span>skills</a>
-    <a class="tab" href="contact.html"><span class="n">05</span>contact</a>
-  </nav>
 </header>
 
-<main class="workspace">
-  <!-- ===== Intro / hero: the statement, the rotating role, two buttons ===== -->
-  <section class="hero">
-    <h1 class="hero-statement" data-en-html="Passionate about <span class='hl hl-3'>data</span>, driven by curiosity, focused on <span class='hl hl-4'>impact</span>.">شغوفة ب<span class="hl hl-3">البيانات</span>، يقودني الفضول، وأسعى لتحقيق <span class="hl hl-4">تأثير حقيقي</span></h1>
-    <p class="hook">
-      <span data-en="Sometimes that means I'm a">ساعات ده معناه إني</span>
-      <span class="role" id="role" dir="ltr">data storyteller</span>
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="projects.html"><span data-en="See my work">شوف شغلي</span> <span aria-hidden="true">←</span></a>
-      <a class="btn ghost" href="Hamsa-Hani-Elassal-CV.pdf" download><span data-en="Download CV">تحميل الـ CV</span> <span aria-hidden="true">↓</span></a>
-      <a class="btn ghost" href="contact.html"><span data-en="Get in touch">تواصل معايا</span></a>
-    </div>
-  </section>
+<main>
 
-  <!-- ===== Toolbox strip ===== -->
-  <div class="tool-row">
-    <span class="lbl">stack</span>
-    <span class="chips lg">
-      <span class="chip">Python</span>
-      <span class="chip">SQL</span>
-      <span class="chip">R</span>
-      <span class="chip">Power BI</span>
-      <span class="chip">Tableau</span>
-      <span class="chip">Excel (Advanced)</span>
-      <span class="chip">SPSS</span>
-    </span>
+<!-- ============ HERO ============ -->
+<section class="hero grid-bg">
+  <div class="container hero-inner">
+    <p class="eyebrow"><span class="dot"></span> <span data-ar="مرحبًا، أنا همسة — محللة بيانات">Hello, I'm Hamsa — Data Analyst</span></p>
+    <h1 class="hero-title">
+      <span data-ar="البيانات المبعثرة صعبة الفهم؟">Messy Data Is Hard To Read?</span><br />
+      <span data-ar="أحوّلها إلى">I Turn It Into</span> <span class="grad-text" data-ar="قرارات واضحة.">Clear Decisions.</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-ar="أبني داشبوردات وتقارير تحوّل البيانات المبعثرة إلى إجابات واضحة، باستخدام">I build dashboards and reports that turn messy data into clear answers, with</span>
+      <strong data-ar="Excel و SQL و Python و Power BI">Excel, SQL, Python and Power BI</strong><span data-ar=". خريجة إحصاء من جامعة القاهرة، ومتدرّبة في NTI و ITI ومركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء.">. Statistics graduate from Cairo University, trained at NTI, ITI and the Egyptian Cabinet's IDSC.</span>
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">
+        <span data-ar="شوف أعمالي">See My Work</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+      </a>
+      <a class="btn btn-outline" href="assets/img/Hamsa-Hani-Elassal-CV.pdf" target="_blank" rel="noopener">
+        <span data-ar="تحميل السيرة الذاتية">Download CV</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
+      </a>
+    </div>
+    <p class="hero-game">
+      <span data-ar="وفي لعبة صغيرة مستخبية بين المشاريع.">There's a small game hidden in the projects.</span>
+      <a class="hero-game-link" href="#agora-card"><span data-ar="العبها">Play it</span> <span class="hero-game-arrow" aria-hidden="true">↗</span></a>
+    </p>
   </div>
 
-  <!-- ===== Open files: links to the other pages ===== -->
-  <section class="section">
-    <div class="sec-head">
-      <span class="mono-label" data-en="inside the workspace">جوه الـ workspace</span>
-      <h2 data-en="Open files">ملفات مفتوحة</h2>
-      <p data-en="Each part of the portfolio has its own page. Open the file you want.">كل جزء في البورتفوليو ليه صفحته. افتح الملف اللي تحبه.</p>
+  <!-- Toolbox banner -->
+  <div class="container">
+    <div class="toolbox-banner">
+      <p class="toolbox-title" data-ar="أدواتي — الأدوات التي أعمل بها كل يوم">My toolbox — the tools I work with every day</p>
+      <div class="marquee" aria-label="Excel, SQL, Python, Power BI, Tableau, R, SPSS">
+        <div class="marquee-track">
+          <span class="tool-logo">Excel</span>
+          <span class="tool-logo tool-logo--alt">SQL</span>
+          <span class="tool-logo">Python</span>
+          <span class="tool-logo tool-logo--alt">Power BI</span>
+          <span class="tool-logo">Tableau</span>
+          <span class="tool-logo tool-logo--alt">R</span>
+          <span class="tool-logo">SPSS</span>
+          <span class="tool-logo tool-logo--alt">Excel</span>
+          <span class="tool-logo">SQL</span>
+          <span class="tool-logo tool-logo--alt">Python</span>
+          <span class="tool-logo">Power BI</span>
+          <span class="tool-logo tool-logo--alt">Tableau</span>
+          <span class="tool-logo">R</span>
+          <span class="tool-logo tool-logo--alt">SPSS</span>
+        </div>
+      </div>
     </div>
-    <div class="explore-grid">
-      <a class="file-link" href="about.html">
-        <span class="fn">about.profile</span>
-        <h3 data-en="About &amp; profile">نبذة وملف شخصي</h3>
-        <p data-en="Who I am, experience, education, volunteering and certificates.">مين أنا، خبراتي، تعليمي، العمل التطوعي والشهادات.</p>
-        <span class="go" data-en="Open file →">افتح الملف ←</span>
+  </div>
+</section>
+
+<!-- ============ SERVICES / WHAT I DO ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section-title reveal" data-ar="ماذا أقدّم؟">What I Do</h2>
+
+    <div class="service-grid">
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <h3 data-ar="الداشبوردات والتقارير">Dashboards &amp; Reporting</h3>
+        <p data-ar="داشبوردات تفاعلية على Power BI و Tableau تحوّل البيانات الخام إلى صفحة واضحة لمتخذي القرار.">Interactive Power BI and Tableau dashboards that turn raw data into a clear page for decision-makers.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l1 2 1-2 2-1-2-1-1-2-1 2-2 1 2 1z"/></svg>
+        </span>
+        <h3 data-ar="تنظيف البيانات">Data Cleaning</h3>
+        <p data-ar="اكتشاف وإصلاح البيانات الناقصة والمكرّرة وغير المنظّمة بـ Python و Excel و SQL قبل بدء أي تحليل.">Finding and fixing missing, duplicated and messy data with Python, Excel and SQL before any analysis starts.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+        </span>
+        <h3 data-ar="التحليل الإحصائي">Statistical Analysis</h3>
+        <p data-ar="اختبار الفروض والانحدار والاستبيانات وتصميم العيّنات، بشرح بسيط وأرقام يمكن الوثوق بها.">Hypothesis testing, regression, surveys and sampling design, explained in plain words with numbers you can trust.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>
+        </span>
+        <h3 data-ar="بناء مؤشرات الأداء">KPI Development</h3>
+        <p data-ar="اختيار المؤشرات المناسبة للعمل ومتابعتها مع الوقت لتسهيل رؤية التقدّم.">Choosing the right metrics for the business and tracking them over time so progress is easy to see.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        </span>
+        <h3 data-ar="SQL والبيانات الكبيرة">SQL &amp; Big Data</h3>
+        <p data-ar="كتابة استعلامات SQL لسحب البيانات وربطها وتلخيصها من قواعد بيانات كبيرة حتى يعتمد التحليل على الأرقام الصحيحة.">Writing SQL queries to pull, join and summarize data from large databases so analysis runs on the right numbers.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        </span>
+        <h3 data-ar="التحليلات التنبؤية">Predictive Analytics</h3>
+        <p data-ar="التوقّعات والنماذج التنبؤية مثل ARIMA والانحدار لدعم التخطيط للمستقبل.">Forecasting and predictive models such as ARIMA time series and regression to support planning ahead.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
+        </span>
+        <h3 data-ar="الأبحاث والتقارير">Research &amp; Reporting</h3>
+        <p data-ar="دعم الأبحاث من أولها لآخرها: جمع البيانات وتنظيمها، والتحقق من المصادر، وتحويلها إلى تقارير وداشبوردات واضحة.">Research support from start to finish: collecting and organizing data, checking sources, and turning it into clear reports and dashboards.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </span>
+        <h3 data-ar="التواصل مع أصحاب القرار">Stakeholder Communication</h3>
+        <p data-ar="تحويل النتائج إلى تقارير قصيرة وتوصيات واضحة يمكن للأشخاص المشغولين تنفيذها.">Turning findings into short reports and clear recommendations that busy people can act on.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="stats-bar reveal">
+      <div class="stat">
+        <strong class="stat-num" id="statProjects" data-count="26">0</strong>
+        <span data-ar="مشروع وتحليل">Projects &amp; Analyses</span>
+      </div>
+      <div class="stat">
+        <strong class="stat-num" id="statTrainings" data-count="7">0</strong>
+        <span data-ar="تدريب وفرصة عمل">Trainings &amp; Internships</span>
+      </div>
+      <div class="stat">
+        <strong class="stat-num" id="statCerts" data-count="6">0</strong>
+        <span data-ar="شهادات">Certifications</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / PROCESS ============ -->
+<section class="section grid-bg" id="about">
+  <div class="container">
+    <div class="process-layout">
+      <div class="process-intro">
+        <h2 class="section-title section-title--left"><span data-ar="بسيط. واضح.">Simple. Clear.</span><br /><span data-ar="يُعمل بالشكل الصحيح.">Done Right.</span></h2>
+        <p class="section-text" data-ar="حكايتي في 4 خطوات: كيف آخذ سؤالًا من عملك وأحوّله إلى داشبورد أو تقرير أو رقم يمكنك التصرف بناءً عليه.">
+          My story in 4 steps: how I take a question from your business and turn it into a dashboard,
+          a report or a number you can act on.
+        </p>
+        <a class="btn btn-outline btn-sm" href="#contact">
+          <span data-ar="تكلم معي">Let's Talk</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="process-steps">
+        <article class="process-step reveal">
+          <span class="step-num">01</span>
+          <h3 data-ar="افهم السؤال">Understand the Question</h3>
+          <p data-ar="الاستماع أولًا: ما القرار الذي ندعمه، ومن سيقرأ النتيجة، وما البيانات المتاحة فعلًا؟">Listening first: what decision are we supporting, who reads the result, and which data do we actually have?</p>
+          <span class="step-tag"><span data-ar="ستحصل على:">You'll get:</span> <b data-ar="موجز واضح للمشروع">clear project brief</b></span>
+        </article>
+        <article class="process-step reveal">
+          <span class="step-num">02</span>
+          <h3 data-ar="التنظيف والتحضير">Clean &amp; Prepare</h3>
+          <p data-ar="معالجة القيم الناقصة والتكرارات والصيغ باستخدام SQL و Python و Excel، وتوثيق كل تغيير.">Fixing missing values, duplicates and formats with SQL, Python and Excel, and documenting every change.</p>
+          <span class="step-tag"><span data-ar="ستحصل على:">You'll get:</span> <b data-ar="بيانات نظيفة وجاهزة">clean, ready dataset</b></span>
+        </article>
+        <article class="process-step reveal">
+          <span class="step-num">03</span>
+          <h3 data-ar="التحليل والنمذجة">Analyze &amp; Model</h3>
+          <p data-ar="حساب المؤشرات واختبار الفروض وبناء النموذج المناسب، ثم التحقق من منطقية النتائج.">Computing KPIs, testing hypotheses and building the right model, then checking the results make sense.</p>
+          <span class="step-tag"><span data-ar="ستحصل على:">You'll get:</span> <b data-ar="نتائج موثّقة">validated findings</b></span>
+        </article>
+        <article class="process-step reveal">
+          <span class="step-num">04</span>
+          <h3 data-ar="العرض والتوصية">Visualize &amp; Present</h3>
+          <p data-ar="بناء الداشبورد أو التقرير، وكتابة توصيات واضحة، وشرح النتيجة لفريقك.">Building the dashboard or report, writing clear recommendations and walking your team through the result.</p>
+          <span class="step-tag"><span data-ar="ستحصل على:">You'll get:</span> <b data-ar="داشبورد وتقرير وتوصيات">dashboard, report &amp; recommendations</b></span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <h2 class="section-title reveal" data-ar="أين عملت">Where I've Worked</h2>
+    <p class="section-lead reveal" data-ar="تدريبات وبرامج ووظيفتي الحالية.">Internships, training programs and my current role.</p>
+
+    <div class="exp-grid">
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="ديسمبر 2026 – حتى الآن">Dec 2026 – Present</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة أبحاث — المؤشرات الدولية">Research Trainee — International Indicators</h3>
+        <p class="exp-org" data-ar="مركز المعلومات ودعم اتخاذ القرار (IDSC) — مجلس الوزراء">Information and Decision Support Center (IDSC) — Egyptian Cabinet</p>
+        <p data-ar="العمل على بوابة المؤشرات الوطنية: جمع أرقام مصر في المؤشرات العالمية، ومراجعة البيانات والتحليل المبني عليها قبل عرضها على اللجنة الوطنية.">Working on the national indicators portal: collecting Egypt's figures for global indices, and reviewing the data and the analysis built on it before it goes to the national committee.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="سبتمبر 2026 – ديسمبر 2026">Sep 2026 – Dec 2026</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة مبيعات (برنامج 4ward)">Sales Graduate Trainee</h3>
+        <p class="exp-org" data-ar="Bosta · برنامج 4ward للمبيعات">Bosta · 4ward Sales Graduate Program</p>
+        <p data-ar="العمل مع التجار في قسم General Trade: تحليل بيانات الشحن واحتياجاتهم لضمّهم إلى خدمات Bosta.">Working with merchants in the General Trade department: analyzing their shipping data and needs to onboard them to Bosta's services.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="نوفمبر 2025 – يناير 2026">Nov 2025 – Jan 2026</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة تحليل بيانات">Data Analysis Intern</h3>
+        <p class="exp-org">National Telecommunication Institute (NTI)</p>
+        <p data-ar="تدريب في تحليل البيانات باستخدام SQL و Python و Excel و Power BI و Tableau لتنظيف البيانات ومعالجتها وتصويرها، مع المساعدة في استخراج رؤى وتقارير تدعم القرارات.">Trained in data analysis using SQL, Python, Excel, Power BI and Tableau to clean, process and visualize datasets. Assisted in generating insights and reports to support data-driven decisions.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="أغسطس 2025">Aug 2025</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="عضو فريق Power BI">Power BI Team Member</h3>
+        <p class="exp-org" data-ar="مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء (IDSC)">Egyptian Cabinet's IDSC</p>
+        <p data-ar="المشاركة في بناء داشبوردات مبادرة «أول 1000 يوم من الحياة» الرئاسية، وتحويل بيانات المؤشرات إلى رسوم تخدم متخذي القرار.">Contributed to dashboards for the "First 1,000 Golden Days" presidential initiative, turning indicator data into visuals for decision-makers.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="أغسطس 2025">Aug 2025</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة محلّلة ذكاء أعمال">Business Intelligence Analyst Intern</h3>
+        <p class="exp-org">ITI</p>
+        <p data-ar="تطبيق تقنيات BI والتحليلات على حالات عمل حقيقية، وتصميم داشبوردات وتقارير بـ Power BI و SQL تدعم اتخاذ القرار.">Applied BI and analytics techniques to real-world business cases. Designed dashboards and reports using Power BI and SQL to support decision-making.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="أبريل 2024 – أكتوبر 2024">Apr 2024 – Oct 2024</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة تحليل بيانات">Data Analyst Trainee</h3>
+        <p class="exp-org" data-ar="مبادرة روّاد مصر الرقمية">Digital Egypt Pioneers Initiative</p>
+        <p data-ar="تعلّم Excel و Python و R و SQL و Power BI و Tableau، وبناء داشبوردات تفاعلية قلّلت وقت إعداد التقارير بنسبة 30%.">Learned Excel, Python, R, SQL, Power BI and Tableau. Built interactive dashboards that reduced reporting time by 30%.</p>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-top"><span class="exp-period" data-ar="أغسطس 2024">Aug 2024</span><span class="exp-dot" aria-hidden="true"></span></div>
+        <h3 data-ar="متدرّبة البحث والتطوير">Research &amp; Development Intern</h3>
+        <p class="exp-org" data-ar="الهيئة العامة للرقابة المالية">Financial Regulatory Authority</p>
+        <p data-ar="تحليل بيانات الأقسام وتصوير النتائج لدعم اتخاذ قرارات أسرع.">Analyzed departmental data and visualized findings to support faster decision-making.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ EDUCATION & CERTIFICATIONS ============ -->
+<section class="section section--edu" id="education">
+  <div class="container">
+    <h2 class="section-title reveal" data-ar="التعليم والشهادات">Education &amp; Certifications</h2>
+    <p class="section-lead reveal" data-ar="الدرجة العلمية والشهادات اللي ورا الشغل.">The degree and the certificates behind the work.</p>
+
+    <article class="edu-featured reveal">
+      <span class="edu-label" data-ar="التعليم">Education</span>
+      <h3 data-ar="بكالوريوس إحصاء، فرعي: علوم الحوسبة الاجتماعية">B.Sc. Statistics, Minor: Social Computing Science</h3>
+      <p class="edu-school" data-ar="جامعة القاهرة · كلية الاقتصاد والعلوم السياسية · يوليو 2022 – يوليو 2026">Cairo University · Faculty of Economics and Political Science · Jul 2022 – Jul 2026</p>
+      <p class="edu-grade">
+        <span data-ar="التقدير: جيد جدًا مع مرتبة الشرف · مشروع التخرج:">Grade: Very Good with Honors · Graduation project:</span>
+        <span class="grade-badge" data-ar="امتياز">Excellent</span>
+      </p>
+    </article>
+
+    <article class="cert-featured reveal">
+      <div class="cert-body">
+        <span class="edu-label" data-ar="الشهادات">Certifications</span>
+        <h3 data-ar="شهادة Google Advanced Data Analytics الاحترافية">Google Advanced Data Analytics Professional Certificate</h3>
+        <div class="cert-chips">
+          <span>SQL</span>
+          <span>Excel</span>
+          <span data-ar="الإحصاء">Statistics</span>
+          <span>SPSS</span>
+          <span data-ar="+1">+1</span>
+        </div>
+      </div>
+      <a class="btn btn-outline btn-sm cert-cta" href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener">
+        <span data-ar="شاهد الكل على LinkedIn">See all on LinkedIn</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
       </a>
-      <a class="file-link" href="projects.html">
-        <span class="fn">projects/ · 26 files</span>
-        <h3 data-en="Projects">المشاريع</h3>
-        <p data-en="Power BI and Tableau dashboards, Python analyses, and statistics research.">داشبوردات Power BI وTableau، تحليلات Python، وأبحاث إحصائية.</p>
-        <span class="go" data-en="Open file →">افتح الملف ←</span>
-      </a>
-      <a class="file-link" href="skills.html">
-        <span class="fn">skills.stack</span>
-        <h3 data-en="Technical Stack">الـ Technical Stack</h3>
-        <p data-en="Languages &amp; data, visualization &amp; BI, analytics, and how I work.">اللغات والبيانات، التصور وBI، التحليلات، وطريقتي في الشغل.</p>
-        <span class="go" data-en="Open file →">افتح الملف ←</span>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section projects-section" id="projects">
+  <div class="container">
+    <h2 class="section-title reveal" data-ar="أحدث المشاريع">Latest Projects</h2>
+    <p class="section-lead reveal" data-ar="داشبوردات وتحليلات وأعمال بحثية. كل كارت يفتح الداشبورد أو الكود.">Dashboards, data explorations and research work. Each card links to the dashboard or the code.</p>
+
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by type">
+      <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true"><span class="chip-label" data-ar="الكل">All</span><span class="chip-count">26</span></button>
+      <button class="filter-chip" type="button" data-filter="dashboard" aria-pressed="false"><span class="chip-label" data-ar="داشبوردات">Dashboards</span><span class="chip-count">10</span></button>
+      <button class="filter-chip" type="button" data-filter="python" aria-pressed="false"><span class="chip-label" data-ar="Python">Python</span><span class="chip-count">6</span></button>
+      <button class="filter-chip" type="button" data-filter="research" aria-pressed="false"><span class="chip-label" data-ar="أبحاث">Research</span><span class="chip-count">10</span></button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      <article class="project-card project-card--play" id="agora-card" data-tags="python">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/The-AGORA/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · لعبة · للمتعة">Python · Game · Fun</span>
+          <span class="project-index" aria-hidden="true">01</span>
+          <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-ar="العب">Play</span></span>
+          <img src="assets/img/agora-game.png" alt="The AGORA preview" />
+        </a>
+        <div class="project-body">
+          <h3>The AGORA</h3>
+          <p data-ar="لعبة كويز بـ Python عن عواصم الدول. مش كل حاجة بعملها تحليل — دي حاجة عملتها للمتعة.">A quiz game in Python about world capitals, built for fun between the analysis work.</p>
+          <div class="project-chips"><span>Python</span><span data-ar="لعبة كويز">Quiz Game</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/The-AGORA/" target="_blank" rel="noopener" data-ar="العب اللعبة ↗">Play the game ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/superstore-nti-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">02</span>
+          <img src="assets/img/dash-superstore-profit.jpg" alt="Superstore Profitability preview" />
+        </a>
+        <div class="project-body">
+          <h3>Superstore Profitability</h3>
+          <p data-ar="أربع سنوات من طلبات التجزئة في أمريكا، 5,009 طلب. التقرير يبدأ من الربح مش الإيراد: هامش 12.5%، وشوية فئات فرعية بتخسر فلوس وهي بتبيع.">Four years of US retail orders, 5,009 of them. The report starts from profit rather than revenue: a 12.5% margin, and a handful of sub-categories that lose money while they sell.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span data-ar="تحليل الربحية">Profit analysis</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/superstore-nti-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/uber-bookings-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">03</span>
+          <img src="assets/img/dash-uber.jpg" alt="Uber Bookings preview" />
+        </a>
+        <div class="project-body">
+          <h3>Uber Bookings</h3>
+          <p data-ar="150,000 حجز رحلة في سنة. 62% منهم بيتحولوا لرحلات، والباقي ملغي أو من غير سائق أو ما اكتملش؛ والصفحة بتوضح تكلفة ده.">150,000 ride bookings in one year. 62% become rides, and the rest are cancelled, unmatched or never finished; the page shows what that costs.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span data-ar="150,000 صف">150,000 rows</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/uber-bookings-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/tv-shows-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">04</span>
+          <img src="assets/img/dash-tv-shows.jpg" alt="TV Shows preview" />
+        </a>
+        <div class="project-body">
+          <h3>TV Shows</h3>
+          <p data-ar="كل الـ 250 عنوان في قائمة IMDb Top 250. التقييمات والأصوات والعقود، وبتقيس إيه القائمة لما كلها بين 8.5 و9.5.">All 250 titles on the IMDb Top 250. Ratings, votes and decades, and what a ranking actually measures once the whole list sits between 8.5 and 9.5.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span>IMDb</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/tv-shows-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/advsales-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">05</span>
+          <img src="assets/img/dash-advsales.jpg" alt="AdventureWorks Sales preview" />
+        </a>
+        <div class="project-body">
+          <h3>AdventureWorks Sales</h3>
+          <p data-ar="31,465 طلب و109.8 مليون مبيعات. الفلوس جاية منين، بالسنة وفئة المنتج والقناة، على قاعدة بيانات مايكروسوفت التجريبية.">31,465 orders and 109.8M in sales. Where the money comes from, by year, product category and channel, on Microsoft&#x27;s own sample database.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span>SQL Server</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/advsales-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/titanic-survivors-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">06</span>
+          <img src="assets/img/dash-titanic.jpg" alt="Titanic Survivors preview" />
+        </a>
+        <div class="project-body">
+          <h3>Titanic Survivors</h3>
+          <p data-ar="891 مسافر، نجا منهم 342 بنسبة 38.4%. الصفحة بتسأل هل الكلاس أو النوع أو السن أو حجم العيلة هو اللي حدد مين ينجو.">891 passengers, 342 of whom survived, 38.4%. The page asks whether class, sex, age or family size decided who did.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span data-ar="891 صف">891 rows</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/titanic-survivors-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/northwind-trades-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">07</span>
+          <img src="assets/img/dash-northwind.png" alt="Northwind Trades preview" />
+        </a>
+        <div class="project-body">
+          <h3>Northwind Trades</h3>
+          <p data-ar="830 طلب من شركة التجارة الخيالية بتاعة مايكروسوفت. الإيراد حسب المنتج والعميل، وأداء الشحن: 93% من الطلبات في الموعد.">830 orders from Microsoft&#x27;s fictional trading company. Revenue by product and customer, and how well the shipping held up: 93% of orders on time.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span data-ar="الشحن">Shipping</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/northwind-trades-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard powerbi">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/tech-use-stress-wellness-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Power BI">Dashboard · Power BI</span>
+          <span class="project-index" aria-hidden="true">08</span>
+          <img src="assets/img/dash-techuse.jpg" alt="Screentime and Stress preview" />
+        </a>
+        <div class="project-body">
+          <h3>Screentime and Stress</h3>
+          <p data-ar="5,000 شخص جاوبوا عن وقت الشاشة والنوم والتوتر والمزاج. التوتر ووقت الشاشة بيتحركوا مع بعض عند r = 0.67، والصفحة بتقسم ده حسب السن والنوع وساعات الجهاز.">5,000 respondents with screentime, sleep, stress and mood. Stress and screentime move together at r = 0.67, and the page splits that by age, gender and device hours.</p>
+          <div class="project-chips"><span>Power BI</span><span>DAX</span><span data-ar="الارتباط">Correlation</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/tech-use-stress-wellness-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard tableau">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/superstore-tableau-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Tableau">Dashboard · Tableau</span>
+          <span class="project-index" aria-hidden="true">09</span>
+          <img src="assets/img/dash-superstore-customers.jpg" alt="Superstore Customers preview" />
+        </a>
+        <div class="project-body">
+          <h3>Superstore Customers</h3>
+          <p data-ar="793 عميل ورا 5,009 طلب. 98.5% منهم بيرجعوا، فالسؤال بيتحول من كسب عملاء لإن العميل الواحد يساوي كام.">793 customers behind 5,009 orders. 98.5% of them come back, so the question moves from winning customers to what each one is worth.</p>
+          <div class="project-chips"><span>Tableau</span><span data-ar="تحليل العملاء">Customer analysis</span><span data-ar="التجزئة">Retail</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/superstore-tableau-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard tableau">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/coffee-sleep-wellness-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Tableau">Dashboard · Tableau</span>
+          <span class="project-index" aria-hidden="true">10</span>
+          <img src="assets/img/dash-coffee.jpg" alt="Coffee and Sleep preview" />
+        </a>
+        <div class="project-body">
+          <h3>Coffee and Sleep</h3>
+          <p data-ar="9,774 سجل عن الكافيين والنوم ونبض القلب. الكافيين بيعمل إيه في جودة النوم، مقسوم حسب الدولة والوظيفة والنوع.">9,774 records on caffeine, sleep and heart rate. What the intake does to sleep quality, split by country, occupation and gender.</p>
+          <div class="project-chips"><span>Tableau</span><span data-ar="الصحة والعافية">Wellness</span><span data-ar="9,774 صف">9,774 rows</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/coffee-sleep-wellness-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="dashboard excel">
+        <a class="project-thumb" href="https://hamsa-elasaal.github.io/marketing-campaign-dashboard/" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="داشبورد · Excel">Dashboard · Excel</span>
+          <span class="project-index" aria-hidden="true">11</span>
+          <img src="assets/img/dash-marketing-campaigns.jpg" alt="Marketing Campaigns preview" />
+        </a>
+        <div class="project-body">
+          <h3>Marketing Campaigns</h3>
+          <p data-ar="2,000 سجل على 4 قنوات تسويق، اتعملوا في Excel. صرف 8.16 مليون رجّع 21.22 مليون إيراد، عائد 2.60×، وPaid Ads أقوى قناة عند 2.62×.">2,000 records across four marketing channels, worked in Excel. Spend of 8.16M returned 21.22M in revenue, a 2.60× return, with Paid Ads the strongest channel at 2.62×.</p>
+          <div class="project-chips"><span>Excel</span><span>Chart.js</span><span>ROAS</span></div>
+          <a class="project-link" href="https://hamsa-elasaal.github.io/marketing-campaign-dashboard/" target="_blank" rel="noopener" data-ar="عرض الداشبورد ↗">View dashboard ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="python">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/Hotel-Booking-Demand-python" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · دفتر تحليل · تقرير">Python · Notebook · Report</span>
+          <span class="project-index" aria-hidden="true">12</span>
+          <img src="assets/img/proj-hotel-booking.jpg" alt="Hotel Booking Demand Analysis preview" />
+        </a>
+        <div class="project-body">
+          <h3>Hotel Booking Demand Analysis</h3>
+          <p data-ar="تحليل كامل لحوالي 119,000 حجز في فندق Resort وفندق City في البرتغال. جاوبنا على 10 أسئلة عمل لـ 5 أصحاب مصلحة، واكتشفنا إن الحجز المباشر بيلغي أقل وبياخد ADR أعلى من حجز الوكالات، وكتبنا تقرير 8 صفحات بـ 5 توصيات.">End-to-end analysis of about 119,000 bookings from a Resort and a City hotel in Portugal. Answered 10 business questions for 5 stakeholders, found that direct bookings cancel less and earn a higher ADR than agency bookings, and wrote an 8-page report with 5 recommendations.</p>
+          <div class="project-chips"><span>Python</span><span>Pandas</span><span>Seaborn</span><span>EDA</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/Hotel-Booking-Demand-python" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="python">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/Airline-Passenger-Satisfaction" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · دفتر تحليل · تعلّم آلي">Python · Notebook · Machine Learning</span>
+          <span class="project-index" aria-hidden="true">13</span>
+          <img src="assets/img/proj-airline.jpg" alt="Airline Passenger Satisfaction preview" />
+        </a>
+        <div class="project-body">
+          <h3>Airline Passenger Satisfaction</h3>
+          <p data-ar="مقارنة 6 مصنفات على 129,880 سجل استبيان مسافرين. Bagging طلع الأول بدقة 96.00% على مجموعة الاختبار، مقابل 94.08% للـ decision tree و75.82% للـ k-nearest neighbours.">Six classifiers compared on 129,880 passenger survey records. Bagging came out on top at 96.00% accuracy on the test set, against 94.08% for the decision tree and 75.82% for k-nearest neighbours.</p>
+          <div class="project-chips"><span>Python</span><span>Scikit-learn</span><span data-ar="التصنيف">Classification</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/Airline-Passenger-Satisfaction" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="python">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/missing-migrants" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · دفتر تحليل · EDA">Python · Notebook · EDA</span>
+          <span class="project-index" aria-hidden="true">14</span>
+          <img src="assets/img/proj-missing-migrants.jpg" alt="Missing Migrants preview" />
+        </a>
+        <div class="project-body">
+          <h3>Missing Migrants</h3>
+          <p data-ar="9,805 حادثة مسجلة من مشروع Missing Migrants التابع لـ IOM بين 2014 و2021. البحر المتوسط فيه 17.6% من الحوادث لكن 50.7% من الـ 45,914 ميت أو مفقود.">9,805 recorded incidents from the IOM Missing Migrants Project between 2014 and 2021. The Mediterranean holds 17.6% of the incidents but 50.7% of the 45,914 dead and missing.</p>
+          <div class="project-chips"><span>Python</span><span>Pandas</span><span>EDA</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/missing-migrants" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="python">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/student-performance" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · دفتر تحليل · EDA">Python · Notebook · EDA</span>
+          <span class="project-index" aria-hidden="true">15</span>
+          <img src="assets/img/proj-student-performance.jpg" alt="Student Performance preview" />
+        </a>
+        <div class="project-body">
+          <h3>Student Performance</h3>
+          <p data-ar="395 طالب ثانوي برتغالي من بيانات UCI، اتوصفوا واتقارنوا في الدرجات والديموغرافيا وعادات المذاكرة. الدرجة النهائية مرتبطة 0.905 بدرجة الفترة التانية و -0.360 بالرسوب السابق، و32.9% من الطلاب راسبين.">395 Portuguese secondary students from the UCI dataset, described and compared across grades, demographics and study habits. Final grade correlates 0.905 with the second-period grade and -0.360 with past failures, and 32.9% of the students fail.</p>
+          <div class="project-chips"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/student-performance" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="python">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/social-network-analysis-trade" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="Python · تحليل شبكات">Python · Network analysis</span>
+          <span class="project-index" aria-hidden="true">16</span>
+          <img src="assets/img/proj-social-network.jpg" alt="South Asian and Southern African Trade Network preview" />
+        </a>
+        <div class="project-body">
+          <h3>South Asian and Southern African Trade Network</h3>
+          <p data-ar="التجارة بين 19 دولة في جنوب آسيا وجنوب أفريقيا كشبكة موجّهة فيها 79 رابط تصدير لسنة 2024. إعادة بناء بـ Python لمشروع Gephi، بـ degree وPageRank وbetweenness ومجتمعات modularity، ومتقارنة بقيم Gephi.">Trade between 19 South Asian and Southern African countries as a directed network of 79 export links for 2024. A Python rebuild of the Gephi project, with degree, PageRank, betweenness and modularity communities, checked against the Gephi values.</p>
+          <div class="project-chips"><span>Python</span><span>NetworkX</span><span>Gephi</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/social-network-analysis-trade" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/perceived-corruption-subjective-wellbeing-egypt" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · عمل جماعي">Research · R · Group project</span>
+          <span class="project-index" aria-hidden="true">17</span>
+          <img src="assets/img/proj-perceived-corruption.jpg" alt="Perceived Corruption and Subjective Well-Being in Egypt preview" />
+        </a>
+        <div class="project-body">
+          <h3>Perceived Corruption and Subjective Well-Being in Egypt</h3>
+          <p data-ar="بحث التخرج (تقرير 77 صفحة) على 1,144 شخص مصري من World Values Survey. الانحدار اللوجستي الترتيبي ونموذج bivariate ordered probit في R أظهروا إن الرشوة المتوقعة بتقلل الرضا عن الحياة، وإن الرضا الاقتصادي أقوى محرك للرفاهية.">Graduation research (77-page report) on 1,144 Egyptian adults from the World Values Survey. Ordinal logistic regression and a bivariate ordered probit model in R showed that perceived bribery lowers life satisfaction, and that economic satisfaction is the strongest driver of well-being.</p>
+          <p class="project-note" data-ar="مشروع التخرج — بتقدير امتياز">Graduation project — graded Excellent</p>
+          <div class="project-chips"><span>R</span><span>VGAM</span><span data-ar="انحدار ترتيبي">Ordinal Regression</span><span data-ar="نمذجة إحصائية">Statistical Modeling</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/perceived-corruption-subjective-wellbeing-egypt" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/china-modernization-boundaries" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · تحليل استبيانات">Research · R · Survey analysis</span>
+          <span class="project-index" aria-hidden="true">18</span>
+          <img src="assets/img/proj-china.jpg" alt="Modernization and Social Boundaries in China preview" />
+        </a>
+        <div class="project-body">
+          <h3>Modernization and Social Boundaries in China</h3>
+          <p data-ar="2,948 شخص من World Values Survey في الصين، اتحللوا باختبارات chi-square ونموذج لوجستي stepwise. الاهتمام بالتكنولوجيا مستقل عن الاتجاه (chi-square 3.9806)، بينما الاحترام للسلطة والسن بيحركوه.">2,948 World Values Survey respondents in China, analysed with chi-square tests and a stepwise logistic model. Emphasis on technology is independent of the attitude (chi-square 3.9806), while respect for authority and age move it.</p>
+          <div class="project-chips"><span>R</span><span data-ar="انحدار لوجستي">Logistic Regression</span><span data-ar="تحليل استبيانات">Survey Analysis</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/china-modernization-boundaries" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/seer-breast-cancer-survival" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · تحليل البقاء">Research · R · Survival analysis</span>
+          <span class="project-index" aria-hidden="true">19</span>
+          <img src="assets/img/proj-seer.jpg" alt="Survival Analysis of Breast Cancer Data preview" />
+        </a>
+        <div class="project-body">
+          <h3>Survival Analysis of Breast Cancer Data</h3>
+          <p data-ar="منحنيات Kaplan-Meier ونموذج Cox على 4,024 مريضة سرطان ثدي من سجل SEER. أورام Grade IV بتحمل خطر 4.56 ضعف Grade I بعد تعديل العوامل التانية، والنموذج الطبقي النهائي وصل C-index 0.709.">Kaplan-Meier curves and a Cox model on 4,024 breast cancer patients from the SEER registry. Grade IV tumours carry 4.56 times the hazard of Grade I once the other factors are adjusted for, and the final stratified model reaches a C-index of 0.709.</p>
+          <div class="project-chips"><span>R</span><span data-ar="تحليل البقاء">Survival Analysis</span><span data-ar="انحدار كوكس">Cox Regression</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/seer-breast-cancer-survival" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/wine-quality-analysis" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · تحليل متعدد المتغيرات">Research · R · Multivariate analysis</span>
+          <span class="project-index" aria-hidden="true">20</span>
+          <img src="assets/img/proj-wine.jpg" alt="Red Wine Quality Analysis preview" />
+        </a>
+        <div class="project-body">
+          <h3>Red Wine Quality Analysis</h3>
+          <p data-ar="1,599 نبيت أحمر و12 متغير كيميائي، من اختبارات الفروض للـ clustering والتحليل التمييزي والعاملي. مجموعات الجودة العالية والمنخفضة بتختلف في الكحول والسلفات والحموضة المتطايرة وحمض الستريك (Hotelling T2 = 598.15، p &lt; 0.001).">1,599 red wines and 12 chemical variables, from hypothesis tests through clustering, discriminant and factor analysis. High and low quality groups differ on alcohol, sulphates, volatile acidity and citric acid (Hotelling T2 = 598.15, p &lt; 0.001).</p>
+          <div class="project-chips"><span>R</span><span data-ar="تحليل متعدد المتغيرات">Multivariate Analysis</span><span data-ar="التحليل العاملي">Factor Analysis</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/wine-quality-analysis" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/electric-production-forecast" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · سلاسل زمنية">Research · R · Time series</span>
+          <span class="project-index" aria-hidden="true">21</span>
+          <img src="assets/img/proj-electric.jpg" alt="Electric Production Forecast preview" />
+        </a>
+        <div class="project-body">
+          <h3>Electric Production Forecast</h3>
+          <p data-ar="الإنتاج الكهربائي الشهري في أمريكا من 1985 لـ 2017، اتعمل stationary واتعمل له ARIMA مقابل تحليل موسمي كلاسيكي. ARIMA(2,2,1) بيتوقع بـ MAPE 1.259، والمسار العشرين سنة من 102.39 في 2018 لـ 101.10 في 2037.">Monthly US electric production from 1985 to 2017, made stationary and fitted with an ARIMA model against a classical decomposition. ARIMA(2,2,1) forecasts with a MAPE of 1.259, and the twenty-year path runs from 102.39 in 2018 to 101.10 in 2037.</p>
+          <div class="project-chips"><span>R</span><span>ARIMA</span><span data-ar="سلاسل زمنية">Time Series</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/electric-production-forecast" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/metro-sampling-design" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · تصميم عينات · تقرير">Research · Sampling design · Report</span>
+          <span class="project-index" aria-hidden="true">22</span>
+          <img src="assets/img/proj-metro-sampling.jpg" alt="Sampling Design for an Extended Metro Line preview" />
+        </a>
+        <div class="project-body">
+          <h3>Sampling Design for an Extended Metro Line</h3>
+          <p data-ar="تصميم عينة مش تحليل: إزاي نستطلع رأي طلبة جامعة القاهرة في امتداد المترو المقترح، في تقرير 5 صفحات. عينة منتظمة بـ f = 0.2 بتدي مسافة 5 و41,571 طالب من إطار حوالي 207,855، self-weighted وبتبدأ برقم عشوائي واحد.">A sampling design rather than an analysis: how to survey Cairo University students about the proposed metro extension, written up as a 5-page report. A systematic sample with f = 0.2 gives an interval of 5 and 41,571 students from a frame of about 207,855, self-weighted and started from one random number.</p>
+          <div class="project-chips"><span data-ar="تصميم عينات">Sampling Design</span><span data-ar="عينة منتظمة">Systematic Sampling</span><span data-ar="تصميم استبيان">Survey Design</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/metro-sampling-design" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/car-price-regression" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · انحدار">Research · R · Regression</span>
+          <span class="project-index" aria-hidden="true">23</span>
+          <img src="assets/img/proj-car-price-regression.jpg" alt="Regression Project: Car Prices preview" />
+        </a>
+        <div class="project-body">
+          <h3>Regression Project: Car Prices</h3>
+          <p data-ar="انحدار كلاسيكي واختيار نموذج على 205 عربية، بداية من 13 متغير رقمي ونهاية بأفضل نموذج log-log. النموذج الكامل بيفسّر حوالي 84% من التغير في السعر، والـ log transform بيرفعها لحوالي 86% والمتغيرات المتداخلة تطلع.">Classical regression and model selection on 205 cars, starting from thirteen numerical predictors and ending at the log-log model that fits best. The full model explains about 84% of the variation in price, and the log transform lifts that to about 86% while the collinear predictors come out.</p>
+          <div class="project-chips"><span>R</span><span data-ar="انحدار خطي">Linear Regression</span><span data-ar="اختيار النموذج">Model Selection</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/car-price-regression" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="r research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/car-price-econometrics" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · R · اقتصاد قياسي">Research · R · Econometrics</span>
+          <span class="project-index" aria-hidden="true">24</span>
+          <img src="assets/img/proj-car-price-econometrics.jpg" alt="Price Dynamics in the Automobile Market preview" />
+        </a>
+        <div class="project-body">
+          <h3>Price Dynamics in the Automobile Market</h3>
+          <p data-ar="اختبار فروض econometric على نفس الـ 205 عربيات: نوع الهيكل مقابل الدفع، انكسار عند 150 بوصة مكعبة، والسعر مقابل القدرة الحصانية كمعادلات آنية. التفاعل طلع غير معنوي، والسيدان بياخد حوالي $2,965 أكتر من الهاتشباك مع تثبيت الدفع.">Econometric hypothesis testing on the same 205 cars: body type against drive wheel, a break at 150 cubic inches, and price against horsepower as simultaneous equations. The interaction turns out insignificant, and a sedan carries about $2,965 more than a hatchback with drive wheel held constant.</p>
+          <div class="project-chips"><span>R</span><span data-ar="اقتصاد قياسي">Econometrics</span><span data-ar="اختبار الفروض">Hypothesis Testing</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/car-price-econometrics" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/global-knowledge-index-2023" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · تقرير · شرائح">Research · Report · Slides</span>
+          <span class="project-index" aria-hidden="true">25</span>
+          <img src="assets/img/proj-gki.jpg" alt="Global Knowledge Index 2023 preview" />
+        </a>
+        <div class="project-body">
+          <h3>Global Knowledge Index 2023</h3>
+          <p data-ar="تقرير مكتوب وعرض تقديمي عن إزاي 133 دولة بتتقييم على سبعة أركان معرفية، بدون كود في الريبو. مصر 42.55 مقابل متوسط عالمي 47.5، ترتيب 90 من 133 وطلعت 5 مراكز من 2022.">A written report and slide deck on how 133 countries score across the seven knowledge pillars, with no code in the repo. Egypt scores 42.55 against a world average of 47.5, ranking 90th of 133 and up five places from 2022.</p>
+          <div class="project-chips"><span data-ar="تحليل المؤشرات">Index Analysis</span><span data-ar="ترتيب الدول">Country Ranking</span><span data-ar="تقرير">Report</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/global-knowledge-index-2023" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="project-card" data-tags="research">
+        <a class="project-thumb" href="https://github.com/Hamsa-Elasaal/co2-emissions-trading-abm" target="_blank" rel="noopener">
+          <span class="project-tag" data-ar="بحث · NetLogo · نموذج قائم على الوكلاء">Research · NetLogo · Agent-based model</span>
+          <span class="project-index" aria-hidden="true">26</span>
+          <img src="assets/img/proj-co2.jpg" alt="CO2 Emissions Trading: An Agent-Based Model preview" />
+        </a>
+        <div class="project-body">
+          <h3>CO2 Emissions Trading: An Agent-Based Model</h3>
+          <p data-ar="نموذج NetLogo لسوق كربون cap-and-trade، شركات بأحجام مختلفة بتتاجر في التصاريح والجولة يا بتكمل يا بتقف. الـ cap multiplier هو المفتاح: فوق 16 معظم الشركات تفضل في حدودها والتداول يقف فورًا، وعند 16 أو أقل السوق يكمل.">A NetLogo model of a cap-and-trade carbon market, where firms of different sizes trade permits and the run either keeps going or stops. The cap multiplier is the switch: above 16 most firms stay inside their caps and trading stops almost at once, while at 16 or below the market keeps running.</p>
+          <div class="project-chips"><span>NetLogo</span><span data-ar="نموذج قائم على الوكلاء">Agent-Based Model</span><span data-ar="محاكاة">Simulation</span></div>
+          <a class="project-link" href="https://github.com/Hamsa-Elasaal/co2-emissions-trading-abm" target="_blank" rel="noopener" data-ar="عرض على GitHub ↗">View on GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-cta reveal">
+      <a class="btn btn-outline" href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener">
+        <span data-ar="شوف كل المشاريع على GitHub">View All Projects on GitHub</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </span>
       </a>
     </div>
-    <p class="play-note" data-en-html="Not everything I build is analysis. If you want to play something I made, <a href='https://hamsa-elasaal.github.io/The-AGORA/' target='_blank' rel='noopener'>The AGORA</a> is a quiz game on Python and world capitals.">
-      <span class="pn-icon" aria-hidden="true">🎮</span>
-      <span class="mono">fun</span>
-      <span class="pn-text">مش كل حاجة بعملها تحليل 👀 لو عايز تلعب حاجة من صنعي،
-      <a href="https://hamsa-elasaal.github.io/The-AGORA/" target="_blank" rel="noopener">The AGORA</a>
-      لعبة كويز بـ Python عن عواصم العالم!</span>
-    </p>
-  </section>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <h2 class="section-title reveal" data-ar="أسئلة وأجوبة">Questions and Answers</h2>
+
+    <div class="faq-list">
+      <article class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          <span><em>01.</em> <span data-ar="ما الأدوات التي تعملين بها؟">What tools do you work with?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="Excel (متقدم)، SQL، Python، Power BI، Tableau، R و SPSS. أختار الأداة المناسبة للبيانات والقارئ، لا العكس.">Excel (advanced), SQL, Python, Power BI, Tableau, R and SPSS. I pick the tool that fits the data and the reader, not the other way around.</p></div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span><em>02.</em> <span data-ar="ما نوع الداشبوردات التي تبنيها؟">What kind of dashboards do you build?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="داشبوردات تفاعلية على Power BI و Tableau لبيانات المبيعات والتسويق والعمليات والموارد البشرية. كل داشبورد يبدأ من سؤال العمل والمؤشرات التي تجيب عنه.">Interactive Power BI and Tableau dashboards for sales, marketing, operations and HR data. Each one starts from the business question and the KPIs that answer it.</p></div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span><em>03.</em> <span data-ar="هل يمكنك العمل ببيانات غير مكتملة أو غير منظّمة؟">Can you work with messy or incomplete data?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="نعم، هذه هي الخطوة التي أستمتع بها أكثر. أنظّف القيم الناقصة والتكرارات والصيغ بـ Python و Excel و SQL، وأوثّق كل تغيير حتى تبقى الأرقام قابلة للتتبّع.">Yes, that is the step I enjoy most. I clean missing values, duplicates and formats with Python, Excel and SQL, and I document every change so the numbers stay traceable.</p></div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span><em>04.</em> <span data-ar="هل تقدمين تحليلًا إحصائيًا وأبحاثًا؟">Do you do statistical analysis and research?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="نعم. اختبار الفروض والانحدار وتصميم العيّنات والاستبيانات والتوقّع بالسلاسل الزمنية. بحث تخرّجي استخدم الانحدار الترتيبي في R على 1,144 مشاركًا.">Yes. Hypothesis testing, regression, sampling design, surveys and time-series forecasting. My graduation research used ordinal regression in R on 1,144 survey respondents.</p></div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span><em>05.</em> <span data-ar="هل تقبلين وظيفة بدوام كامل؟">Are you open to a full-time role?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="نعم. أبحث عن أول وظيفة لي كمحللة بيانات أو ذكاء أعمال، وأنا مفتوحة أيضًا لأعمال الداشبوردات والتقارير المستقلة.">Yes. I am looking for my first role as a data or business intelligence analyst. I am also open to freelance dashboards and reports.</p></div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span><em>06.</em> <span data-ar="كيف أرى تفاصيل مشروع؟">How can I see the details of a project?</span></span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><p data-ar="كل كارت في قسم أحدث المشاريع يفتح الداشبورد المباشر أو مستودع GitHub. وسيرتي الذاتية متاحة للتحميل من أعلى الصفحة أيضًا.">Every card in the Latest Projects section links to the live dashboard or the GitHub repository. My full CV is also available for download at the top of the page.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2 class="section-title section-title--left" data-ar="تواصل معي">Contact Me</h2>
+        <p class="section-text" data-ar="هل لديك وظيفة أو سؤال أو مشروع للنقاش؟ أرسل رسالة وسأرد في أقرب وقت.">Have a role, a question or a project to discuss? Send a message and I will reply as soon as I can.</p>
+
+        <a class="info-card" href="mailto:hamsahani52@gmail.com">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </span>
+          <span><b data-ar="البريد الإلكتروني">Email</b><small>hamsahani52@gmail.com</small></span>
+        </a>
+
+        <a class="info-card" href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4M11 10v7"/></svg>
+          </span>
+          <span><b data-ar="لينكدإن">LinkedIn</b><small>in/hamsa-h-el-assal-881882213</small></span>
+        </a>
+
+        <a class="info-card" href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          </span>
+          <span><b data-ar="جيت هاب">GitHub</b><small>github.com/Hamsa-Elasaal</small></span>
+        </a>
+
+        <div class="info-card info-card--static">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <span><b data-ar="الموقع">Location</b><small data-ar="القاهرة، مصر">Cairo, Egypt</small></span>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label class="field">
+            <span class="sr-only">Your name</span>
+            <input type="text" name="name" placeholder="Your name" data-ar-placeholder="اسمك" required />
+          </label>
+          <label class="field">
+            <span class="sr-only">Your email</span>
+            <input type="email" name="email" placeholder="Email address" data-ar-placeholder="البريد الإلكتروني" required />
+          </label>
+        </div>
+        <label class="field">
+          <span class="sr-only">Subject</span>
+          <input type="text" name="subject" placeholder="Subject (role, dashboard, project…)" data-ar-placeholder="الموضوع (وظيفة، داشبورد، مشروع…)" />
+        </label>
+        <label class="field">
+          <span class="sr-only">Your message</span>
+          <textarea name="message" rows="6" placeholder="Tell me about the role or the project" data-ar-placeholder="احكِ لي عن الوظيفة أو المشروع" required></textarea>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit" data-ar="إرسال الرسالة">Send Message</button>
+        <p class="form-note" data-ar="سيفتح هذا تطبيق البريد لديك والرسالة جاهزة للإرسال إلى hamsahani52@gmail.com.">This opens your email app with the message ready to send to hamsahani52@gmail.com.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
+<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <div class="footer-inner">
-    <span>© 2026 Hamsa Hani Elassal</span>
-    <span class="mono">Cairo, Egypt · data-workspace</span>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="#top">
+        <span class="brand-mark">HE</span>
+        <span class="brand-name" data-ar="همسة العسال">Hamsa Elassal</span>
+      </a>
+      <p data-ar="محللة بيانات في القاهرة. أحوّل البيانات المبعثرة إلى داشبوردات وتقارير وقرارات واضحة.">Data Analyst in Cairo. Turning messy data into clear dashboards, reports and decisions.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-ar="روابط سريعة">Quick links</h4>
+      <ul>
+        <li><a href="#top" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#about" data-ar="نبذة عني">About</a></li>
+        <li><a href="#projects" data-ar="أعمالي">Portfolio</a></li>
+        <li><a href="#experience" data-ar="خبراتي">Experience</a></li>
+        <li><a href="#contact" data-ar="تواصل معي">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-ar="التخصصات">Expertise</h4>
+      <ul>
+        <li><a href="#services" data-ar="الداشبوردات وذكاء الأعمال">Dashboards &amp; BI</a></li>
+        <li><a href="#services" data-ar="تنظيف البيانات">Data Cleaning</a></li>
+        <li><a href="#services" data-ar="التحليل الإحصائي">Statistical Analysis</a></li>
+        <li><a href="#services" data-ar="التحليلات التنبؤية">Predictive Analytics</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 data-ar="التواصل">Contact</h4>
+      <ul class="footer-contact">
+        <li><a href="mailto:hamsahani52@gmail.com">hamsahani52@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener">GitHub</a></li>
+        <li data-ar="القاهرة، مصر">Cairo, Egypt</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span data-ar="© 2026 همسة هاني العسال. جميع الحقوق محفوظة.">© 2026 Hamsa Hani Elassal. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="https://github.com/Hamsa-Elasaal" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/hamsa-h-el-assal-881882213" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2 2 0 110-4.1 2 2 0 010 4.1zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>
+      </a>
+      <a href="mailto:hamsahani52@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
   </div>
 </footer>
 
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>
