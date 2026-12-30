@@ -146,18 +146,9 @@
   });
   setStat("statTrainings", Object.keys(seenRoles).length);
 
-  /* Certifications: the headline certificate + the named chips + any "+N" chip */
-  var certCard = document.querySelector(".cert-featured");
-  if (certCard) {
-    var named = 0;
-    var extra = 0;
-    Array.prototype.slice.call(certCard.querySelectorAll(".cert-chips span")).forEach(function (chip) {
-      var more = chip.textContent.trim().match(/^\+\s*(\d+)$/);
-      if (more) extra += parseInt(more[1], 10);
-      else named += 1;
-    });
-    setStat("statCerts", (certCard.querySelector("h3") ? 1 : 0) + named + extra);
-  }
+  /* Certifications: every certificate listed in the certifications card */
+  var certItems = document.querySelectorAll(".cert-featured .cert-item");
+  if (certItems.length) setStat("statCerts", certItems.length);
 
   /* ---------- Stats count up ---------- */
   var counters = document.querySelectorAll(".stat-num");
