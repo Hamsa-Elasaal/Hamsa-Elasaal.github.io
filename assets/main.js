@@ -89,7 +89,7 @@
   });
 
   /* ---------- Active nav link on scroll ---------- */
-  var sections = ["top", "about", "services", "projects", "experience", "faq", "contact"]
+  var sections = ["top", "about", "services", "projects", "experience", "education", "faq", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));

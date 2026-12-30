@@ -13,22 +13,21 @@
   if (!("animate" in Element.prototype) || !("IntersectionObserver" in window)) return;
 
   var MOBILE = window.innerWidth <= 640;
-  var CURSORS = MOBILE ? 7 : 14;
-  var STEP = MOBILE ? 240 : 180;
+  var CURSORS = MOBILE ? 5 : 10;
+  var STEP = MOBILE ? 100 : 100;
 
-  var T_TRAVEL = 700;
-  var T_FRAME_X = 620;
-  var T_FRAME_Y = 560;
-  var T_CORNER = 480;
-  var T_FADE = 300;
+  var T_TRAVEL = MOBILE ? 230 : 330;
+  var T_FRAME_X = MOBILE ? 180 : 260;
+  var T_FRAME_Y = MOBILE ? 170 : 240;
+  var T_CORNER = MOBILE ? 160 : 230;
+  var T_FADE = MOBILE ? 160 : 200;
 
+  /* Only the header, the hero and the section titles are drawn. Cards, lists and
+     the form are left alone so they show up immediately. */
   var SEL = [
     ".site-header .brand", ".site-header .nav-link", ".site-header .lang-toggle", ".site-header .btn",
     ".eyebrow", ".hero-title > span", ".hero-sub", ".hero-cta .btn", ".hero-game",
-    ".toolbox-banner", ".section-title",
-    ".service-card", ".process-step", ".stat-item", ".project-card", ".exp-card",
-    ".cert-featured", ".edu-card", ".faq-item", ".contact-form", ".contact-card",
-    ".site-footer .brand", ".site-footer h4", ".site-footer li a", ".footer-socials a"
+    ".toolbox-banner", ".section-title"
   ].join(",");
 
   var layer = document.createElement("div");

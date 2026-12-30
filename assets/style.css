@@ -891,6 +891,9 @@ html[dir="rtl"] .hero-sub { line-height: 1.9; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
+  /* eight nav links need a little less room before the menu collapses */
+  .nav-link { padding: 8px 9px; font-size: 13.5px; }
+  .header-actions .btn { padding-inline: 18px 10px; }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
